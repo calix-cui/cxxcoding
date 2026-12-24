@@ -1,0 +1,42 @@
+<script setup lang="ts">
+const { text } = defineProps<{ text: 'CXXCODING' | '404' | '25:00' }>()
+
+// 沿用设计稿的点阵轮廓，字距以单个像素格为单位。
+const paths: Record<string, string> = {
+  C: 'M2 0H7V1H8V3H7V2H6V1H3V2H2V9H3V10H6V9H7V8H8V10H7V11H2V10H1V9H0V2H1V1H2Z',
+  X: 'M0 0H3V4H4V3H5V0H8V1H7V2H6V4H5V7H6V8H7V10H8V11H5V8H4V7H3V8H2V10H3V11H0V9H1V8H2V6H3V5H2V3H1V1H0Z',
+  O: 'M2 0H6V1H7V2H8V9H7V10H6V11H2V10H1V9H0V2H1V1H2ZM3 1V2H2V9H3V10H5V9H6V2H5V1Z',
+  D: 'M0 0H6V1H7V2H8V9H7V10H6V11H0V10H1V1H0ZM3 1V10H5V9H6V2H5V1Z',
+  I: 'M0 0H4V1H3V10H4V11H0V10H1V1H0Z',
+  N: 'M0 0H3V2H4V4H5V6H6V1H5V0H8V1H7V11H6V10H5V8H4V6H3V4H2V10H3V11H0V10H1V1H0Z',
+  G: 'M2 0H7V1H8V3H7V2H6V1H3V2H2V9H3V10H5V9H6V6H4V5H8V10H7V11H2V10H1V9H0V2H1V1H2Z',
+  '0': 'M1 0H5V1H6V8H5V9H1V8H0V1H1ZM2 1V8H4V1Z',
+  '2': 'M1 0H5V1H6V4H5V5H4V6H3V7H2V8H6V9H0V7H1V6H2V5H3V4H4V1H2V2H0V1H1Z',
+  '4': 'M3 0H5V5H6V6H5V9H3V6H0V3H1V2H2V1H3ZM2 3V5H3V3Z',
+  '5': 'M0 0H6V1H2V3H5V4H6V8H5V9H1V8H0V7H2V8H4V4H0Z',
+  ':': 'M0 2H2V4H0ZM0 6H2V8H0Z',
+}
+
+const words = {
+  CXXCODING: { viewBox: '0 0 87.2 11', x: [0, 10.4, 20.8, 31.2, 41.6, 52, 62.4, 68.8, 79.2] },
+  '404': { viewBox: '0 0 21.6 9', x: [0, 7.8, 15.6] },
+  '25:00': { viewBox: '0 0 31.8 9', x: [0, 7.45, 14.9, 18.35, 25.8] },
+}
+</script>
+
+<template>
+  <svg
+    :viewBox="words[text].viewBox"
+    aria-hidden="true"
+    fill="currentColor"
+    fill-rule="evenodd"
+    shape-rendering="crispEdges"
+  >
+    <path
+      v-for="(letter, index) in text"
+      :key="index"
+      :transform="`translate(${words[text].x[index]})`"
+      :d="paths[letter]"
+    />
+  </svg>
+</template>

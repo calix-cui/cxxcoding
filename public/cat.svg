@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FFF5E5">
+  <style>
+    .seal { fill: #AD4633 }
+    @media (prefers-color-scheme: dark) { .seal { fill: #BF5240 } }
+  </style>
+  <path class="seal" d="M0 0H24V24H0Z"/>
+  <rect x="1.65" y="1.65" width="20.7" height="20.7" fill="none" stroke="#FFF5E5" stroke-width=".74"/>
+  <g shape-rendering="crispEdges">
+    <path transform="translate(4 4)" fill-rule="evenodd" d="M1 0H3V1H4V2H5V3H11V2H12V1H13V0H15V5H16V11H15V12H14V13H12V14H4V13H2V12H1V11H0V5H1ZM3 3H4V4H3ZM12 3H13V4H12ZM4 7H6V9H4ZM10 7H12V9H10ZM7 9H9V10H7Z"/>
+    <path d="M0 6H1V7H0ZM2 2H3V3H2ZM22 18H23V19H22ZM0 20H1V21H0ZM2 12H3V13H2Z"/>
+    <path class="seal" d="M5 0H6V1H5ZM19 23H20V24H19ZM15 2H16V3H15ZM23 9H24V10H23ZM5 19H6V20H5ZM21 4H22V5H21Z"/>
+  </g>
+</svg>
