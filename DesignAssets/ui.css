@@ -1,0 +1,149 @@
+/* 共享定义：项目可在此处调整取值，或在局部容器覆盖同名变量。 */
+:root {
+  --ui-canvas: #f7f7f2;
+  --ui-surface: #fff;
+  --ui-text: #172b27;
+  --ui-text-muted: #455d56;
+  --ui-action: #146455;
+  --ui-action-hover: #0f5044;
+  --ui-action-active: #0a4037;
+  --ui-on-action: #fff;
+  --ui-link: var(--ui-action);
+  --ui-link-hover: var(--ui-action-hover);
+  --ui-focus: #96510f;
+  --ui-border: #cbd5ce;
+  --ui-control-border: #687e76;
+  --ui-disabled-bg: #e3e8e3;
+  --ui-disabled-text: #4f615b;
+
+  --ui-font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ui-font-display: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+  --ui-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ui-size-display: 3.5rem;
+  --ui-size-heading: 1.5rem;
+  --ui-size-body: 1rem;
+  --ui-size-small: .875rem;
+  --ui-weight-normal: 400;
+  --ui-weight-strong: 600;
+  --ui-leading-title: 1.2;
+  --ui-leading-body: 1.6;
+
+  --ui-space-1: .25rem;
+  --ui-space-2: .5rem;
+  --ui-space-3: .75rem;
+  --ui-space-4: 1rem;
+  --ui-space-6: 1.5rem;
+  --ui-space-8: 2rem;
+  --ui-space-12: 3rem;
+  --ui-content-max: 72rem;
+  --ui-gutter: var(--ui-space-6);
+  --ui-section-gap: var(--ui-space-12);
+  --ui-card-padding: var(--ui-space-6);
+  --ui-control-height: 2.75rem;
+  --ui-control-padding: var(--ui-space-4);
+
+  --ui-line: 1px solid var(--ui-border);
+  --ui-control-line: 1px solid var(--ui-control-border);
+  --ui-radius-control: .375rem;
+  --ui-radius-card: .5rem;
+  --ui-shadow-flat: none;
+  --ui-shadow-raised: 0 4px 16px 0 rgb(23 43 39 / 14%);
+  --ui-focus-ring: 2px solid var(--ui-focus);
+  --ui-focus-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --ui-size-display: 2.5rem;
+    --ui-gutter: var(--ui-space-4);
+    --ui-section-gap: var(--ui-space-8);
+    --ui-card-padding: var(--ui-space-4);
+  }
+}
+
+/* 按需使用下列类，宿主页面可以沿用自己的全局元素样式。 */
+.ui-page {
+  margin: 0;
+  color: var(--ui-text);
+  background: var(--ui-canvas);
+  font: var(--ui-weight-normal) var(--ui-size-body)/var(--ui-leading-body) var(--ui-font-body);
+}
+
+.ui-container {
+  box-sizing: border-box;
+  max-inline-size: var(--ui-content-max);
+  margin-inline: auto;
+  padding-inline: var(--ui-gutter);
+}
+
+.ui-section + .ui-section { margin-block-start: var(--ui-section-gap); }
+
+.ui-title, .ui-heading { margin: 0; line-height: var(--ui-leading-title); }
+.ui-title {
+  font-family: var(--ui-font-display);
+  font-size: var(--ui-size-display);
+  font-weight: var(--ui-weight-strong);
+}
+.ui-heading {
+  font-family: var(--ui-font-body);
+  font-size: var(--ui-size-heading);
+  font-weight: var(--ui-weight-strong);
+}
+.ui-note { font-size: var(--ui-size-small); color: var(--ui-text-muted); }
+
+.ui-card {
+  box-sizing: border-box;
+  padding: var(--ui-card-padding);
+  background: var(--ui-surface);
+  border: var(--ui-line);
+  border-radius: var(--ui-radius-card);
+  box-shadow: var(--ui-shadow-flat);
+}
+.ui-card--raised { box-shadow: var(--ui-shadow-raised); }
+
+.ui-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  min-block-size: var(--ui-control-height);
+  padding: var(--ui-space-2) var(--ui-control-padding);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-action);
+  color: var(--ui-on-action);
+  font: var(--ui-weight-strong) var(--ui-size-small)/var(--ui-leading-title) var(--ui-font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ui-link {
+  color: var(--ui-link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  .ui-button:hover { background: var(--ui-action-hover); }
+  .ui-link:hover { color: var(--ui-link-hover); }
+}
+.ui-button:active { background: var(--ui-action-active); }
+.ui-button:disabled {
+  background: var(--ui-disabled-bg);
+  color: var(--ui-disabled-text);
+  cursor: not-allowed;
+}
+.ui-button:focus-visible, .ui-link:focus-visible, .ui-input:focus-visible {
+  outline: var(--ui-focus-ring);
+  outline-offset: var(--ui-focus-offset);
+}
+.ui-input {
+  box-sizing: border-box;
+  min-block-size: var(--ui-control-height);
+  max-inline-size: 100%;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border: var(--ui-control-line);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: inherit;
+}

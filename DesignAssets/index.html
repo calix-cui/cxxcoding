@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>界面样式手册 · AI Coding Prompts</title>
+  <link rel="stylesheet" href="./ui.css">
+  <style>
+    /* 样张的展陈布局；可移植的样式与数值集中在 ui.css。 */
+    .masthead, .hero, .section, .footer { border-bottom: var(--ui-line); }
+    .masthead, .footer, .nav, .roles, .form-row { display: flex; flex-wrap: wrap; align-items: center; }
+    .masthead, .footer { justify-content: space-between; gap: var(--ui-space-4); padding-block: var(--ui-space-4); }
+    .brand { display: inline-flex; align-items: center; gap: var(--ui-space-3); font-weight: var(--ui-weight-strong); }
+    .mark { width: 1em; height: 1em; background: var(--ui-action); border-radius: 50% 0; }
+    .nav { gap: var(--ui-space-6); }
+    .nav a { font-size: var(--ui-size-small); }
+    .hero, .section { display: grid; align-items: start; gap: var(--ui-space-8); }
+    .hero { grid-template-columns: 1.3fr 1fr; align-items: center; padding-block: var(--ui-section-gap); }
+    .hero p { color: var(--ui-text-muted); margin: var(--ui-space-4) 0 var(--ui-space-6); }
+    .theme { color: var(--ui-on-action); background: var(--ui-action); border-radius: var(--ui-radius-card); overflow: hidden; }
+    .chip-face { display: grid; gap: var(--ui-space-3); padding: var(--ui-card-padding); }
+    .chip-face strong { font: var(--ui-weight-normal) var(--ui-size-display)/var(--ui-leading-title) var(--ui-font-mono); }
+    .chip-states { display: grid; grid-template-columns: repeat(3, 1fr); font-size: var(--ui-size-small); }
+    .chip-states span { padding: var(--ui-space-2) var(--ui-space-3); text-align: center; }
+    .group { margin-block-start: var(--ui-section-gap); }
+    .section { grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); padding-block-end: var(--ui-section-gap); }
+    .section h2 { margin-block-end: var(--ui-space-2); }
+    .section p, .footer p { margin: 0; }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ui-space-3); }
+    .swatch { height: var(--ui-space-12); background: var(--swatch); border: var(--ui-line); border-radius: var(--ui-radius-control); }
+    .swatches b, .swatches code { display: block; font-size: var(--ui-size-small); }
+    .swatches b { margin-top: var(--ui-space-2); }
+    code { font-family: var(--ui-font-mono); overflow-wrap: anywhere; }
+    .swatches code, .steps code, .type-row code { color: var(--ui-text-muted); }
+    .type-row { display: grid; grid-template-columns: 1fr 5rem; align-items: baseline; gap: var(--ui-space-3); padding-block: var(--ui-space-3); }
+    .type-row:first-child { padding-block-start: 0; }
+    .type-row + .type-row { border-top: var(--ui-line); }
+    .type-row code { text-align: right; font-size: var(--ui-size-small); }
+    .steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--ui-space-2); }
+    .steps div { display: grid; gap: var(--ui-space-2); align-content: start; }
+    .steps i { display: block; width: var(--step); height: var(--ui-space-4); background: var(--ui-action); }
+    .steps code { font-size: var(--ui-size-small); }
+    .form-row { gap: var(--ui-space-3); margin-block-start: var(--ui-space-2); }
+    .form-row input { flex: 1 1 12rem; min-inline-size: 0; }
+    .usage { margin-block-start: var(--ui-space-4); }
+    .usage summary { width: fit-content; cursor: pointer; }
+    .usage .ui-card { margin-block-start: var(--ui-space-3); }
+    .footer { border: 0; margin-block: var(--ui-space-4); }
+    @media (max-width: 48rem) {
+      .nav { gap: var(--ui-space-3); }
+      .section, .hero { grid-template-columns: 1fr; gap: var(--ui-space-6); }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--ui-space-4); }
+    }
+  </style>
+</head>
+<body class="ui-page">
+  <div class="ui-container" id="top">
+    <header class="masthead">
+      <span class="brand"><span class="mark" aria-hidden="true"></span>AI Coding Prompts</span>
+      <nav class="nav" aria-label="样张目录">
+        <a class="ui-link" href="#palette">色彩</a>
+        <a class="ui-link" href="#type">排版</a>
+        <a class="ui-link" href="#spacing">间距</a>
+        <a class="ui-link" href="#components">组件</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1 class="ui-title">界面样式手册</h1>
+          <p>一份用于内容页、表单与日常工具的轻量 CSS。</p>
+          <a class="ui-button" href="./ui.css" download>下载样式表 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="theme">
+          <div class="chip-face"><span>主操作色</span><strong data-token="--ui-action">--ui-action</strong></div>
+          <div class="chip-states">
+            <span>默认</span>
+            <span style="background: var(--ui-action-hover)">悬停</span>
+            <span style="background: var(--ui-action-active)">按下</span>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <section id="palette" class="ui-section section" aria-labelledby="palette-title">
+          <div><h2 id="palette-title" class="ui-heading">基础色彩</h2><p class="ui-note">页面表面与信息层级</p></div>
+          <div class="swatches">
+            <div><div class="swatch" style="--swatch: var(--ui-canvas)"></div><b>页面</b><code data-token="--ui-canvas">--ui-canvas</code></div>
+            <div><div class="swatch" style="--swatch: var(--ui-surface)"></div><b>表面</b><code data-token="--ui-surface">--ui-surface</code></div>
+            <div><div class="swatch" style="--swatch: var(--ui-text)"></div><b>正文</b><code data-token="--ui-text">--ui-text</code></div>
+            <div><div class="swatch" style="--swatch: var(--ui-text-muted)"></div><b>辅助文字</b><code data-token="--ui-text-muted">--ui-text-muted</code></div>
+          </div>
+        </section>
+        <section id="type" class="ui-section section" aria-labelledby="type-title">
+          <div><h2 id="type-title" class="ui-heading">文字排版</h2><p class="ui-note">标题、正文与说明</p></div>
+          <div>
+            <div class="type-row"><span class="ui-title">页面标题</span><code data-token="--ui-size-display">--ui-size-display</code></div>
+            <div class="type-row"><span class="ui-heading">章节标题</span><code data-token="--ui-size-heading">--ui-size-heading</code></div>
+            <div class="type-row"><span>正文用于叙述内容与表达操作意图。</span><code data-token="--ui-size-body">--ui-size-body</code></div>
+            <div class="type-row"><span class="ui-note">辅助文字用于补充说明或提供线索。</span><code data-token="--ui-size-small">--ui-size-small</code></div>
+          </div>
+        </section>
+        <section id="spacing" class="ui-section section" aria-labelledby="spacing-title">
+          <div><h2 id="spacing-title" class="ui-heading">间距刻度</h2><p class="ui-note">内边距、外边距与元素间隔</p></div>
+          <div class="steps">
+            <div><i style="--step:var(--ui-space-1)"></i><code data-token="--ui-space-1">--ui-space-1</code></div>
+            <div><i style="--step:var(--ui-space-2)"></i><code data-token="--ui-space-2">--ui-space-2</code></div>
+            <div><i style="--step:var(--ui-space-3)"></i><code data-token="--ui-space-3">--ui-space-3</code></div>
+            <div><i style="--step:var(--ui-space-4)"></i><code data-token="--ui-space-4">--ui-space-4</code></div>
+            <div><i style="--step:var(--ui-space-6)"></i><code data-token="--ui-space-6">--ui-space-6</code></div>
+            <div><i style="--step:var(--ui-space-8)"></i><code data-token="--ui-space-8">--ui-space-8</code></div>
+            <div><i style="--step:var(--ui-space-12)"></i><code data-token="--ui-space-12">--ui-space-12</code></div>
+          </div>
+        </section>
+        <section id="components" class="ui-section section" aria-labelledby="components-title">
+          <div><h2 id="components-title" class="ui-heading">组件样张</h2><p class="ui-note">卡片、输入与操作状态</p></div>
+          <div>
+            <form class="ui-card" onsubmit="return false">
+              <label for="sample">样张名称</label>
+              <div class="form-row">
+                <input id="sample" class="ui-input" value="个人阅读清单">
+                <button class="ui-button" type="reset">还原名称</button>
+              </div>
+            </form>
+            <details class="usage">
+              <summary class="ui-link">查看卡片层级与焦点规则</summary>
+              <div class="ui-card ui-card--raised">
+                <p>常驻卡片使用 <code>--ui-line</code> 描边、<code data-token="--ui-radius-card">--ui-radius-card</code> 圆角；展开面板使用 <code data-token="--ui-shadow-raised">--ui-shadow-raised</code> 阴影。</p>
+                <p>按 Tab 移动至链接、输入框或按钮，可查看键盘焦点外环。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <p class="ui-note">AI Coding Prompts / DesignAssets</p>
+      <a class="ui-link" href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+  <script>
+    // 从生效的设计变量读取取值，让样张随资产与断点一起更新。
+    function showValues() {
+      for (const item of document.querySelectorAll("[data-token]")) {
+        item.textContent = getComputedStyle(item).getPropertyValue(item.dataset.token).trim();
+      }
+    }
+    showValues();
+    window.addEventListener("resize", showValues);
+  </script>
+</body>
+</html>
