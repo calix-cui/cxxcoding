@@ -13,9 +13,9 @@
 | `npm run typecheck` | 检查 Nuxt 和 Vue 类型 |
 | `npm run build` | 生成可发布的 `.output/public/` |
 | `npm run preview` | 在本机 4173 端口预览上次构建的静态站 |
-| `npm test` | 检查文章校验、草稿隔离和正文渲染，重新构建并检查桌面与手机的主题、导航和 404 |
+| `npm test` | 校验文章和项目，重新构建，检查桌面与手机的导航、主题、404、计时和嵌入恢复 |
 
-测试使用 macOS 上的 Chrome。其他系统首次运行前执行 `npx playwright install chromium`。测试时请保持 4173 端口空闲。
+测试使用 macOS 上的 Chrome。其他系统首次运行前执行 `npx playwright install chromium`。测试使用 4173 端口检查正式构建，4174 端口运行隔离的项目样例。
 
 ## 写文章
 
@@ -23,5 +23,12 @@
 2. 准备公开时改成 `status: published`，执行 `npm run build` 和 `npm run preview` 检查正式版本。修改标题保留原 `slug` 与首次发布日期，撤回时把状态改回 `draft` 并重新构建。
 
 详见[文章字段约定](docs/接口设计.md#1-作者提交给构建系统的内容)。三篇样例均为草稿，正式版本暂时没有文章。自动部署安排在第四阶段。
+
+## 接入项目
+
+1. 在 [project-registry.yaml](project-registry.yaml) 登记入口。本地工具组件放在 [app/tools/](app/tools/)，独立应用登记完整页面和嵌入页面的 HTTPS 地址。两种入口的[接入约定](docs/接口设计.md#2-项目交给博客的运行入口)包含消息格式和就绪超时。
+2. 在 [content/projects/](content/projects/) 添加 Markdown，填写与登记项一致的 `entry`、`layout`，并撰写使用说明。参考[番茄钟](content/projects/pomodoro.md)。预览和发布步骤与文章相同。
+
+`npm run dev` 启动后，可在 `/projects/pomodoro/` 和 `/projects/interview/` 预览两个草稿。面试助手仅用本地预设题演示嵌入，未连接模型。正式接入时替换 `interview-demo`，指向已登记的独立应用。
 
 [原始开发参考 · AI Coding Prompts](Prompts/README.md)
