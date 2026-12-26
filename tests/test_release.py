@@ -1,4 +1,6 @@
+import io
 import json
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,6 +24,21 @@ class ReleaseTest(unittest.TestCase):
         self.current.symlink_to("releases/bootstrap")
         self.enterContext(patch.object(release, "check_redirect"))
         self.check = self.enterContext(patch.object(release, "check_file"))
+
+    def test_deploy_key_commands(self):
+        with self.assertRaisesRegex(ValueError, "部署密钥"):
+            release.receive(self.root, "pwd", io.BytesIO())
+
+        package = io.BytesIO()
+        source = self.root / "releases" / self.version
+        with tarfile.open(fileobj=package, mode="w:gz") as archive:
+            archive.add(source, arcname=".")
+        version = "a" * 40 + "-2-1"
+        package.seek(0)
+        release.receive(self.root, "upload " + version, package)
+        self.assertEqual(self.current.resolve().name, "bootstrap")
+        release.receive(self.root, f"activate {version} bootstrap", io.BytesIO())
+        self.assertEqual(self.current.resolve().name, version)
 
     def test_switch_and_check_pages(self):
         release.switch(self.root, self.version, "bootstrap")
