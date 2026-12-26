@@ -10,7 +10,7 @@
     "build": "nuxt generate",
     "preview": "serve .output/public --no-clipboard --no-port-switching -l tcp://127.0.0.1:4173",
     "typecheck": "nuxt typecheck",
-    "test": "node --test tests/*.test.mjs && playwright test",
+    "test": "node --test tests/*.test.mjs && npm run build && playwright test",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

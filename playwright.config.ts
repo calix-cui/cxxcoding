@@ -5,10 +5,13 @@ const baseURL = 'http://127.0.0.1:4173'
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
-  webServer: {
-    command: 'npm run build && npm run preview',
-    url: baseURL,
-  },
+  webServer: [
+    { command: 'npm run preview', url: baseURL },
+    {
+      command: 'node tests/prepare-preview.mjs && npm run dev -- .data/test-site --host 127.0.0.1 --port 4174 --strictPort',
+      url: 'http://127.0.0.1:4174',
+    },
+  ],
   use: {
     baseURL,
     channel: process.platform === 'darwin' ? 'chrome' : undefined,

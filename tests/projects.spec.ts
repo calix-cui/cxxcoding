@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test'
+
+// 在开发预览中运行两个接入样例，正式站保持只读。
+test.use({ baseURL: 'http://127.0.0.1:4174', colorScheme: 'light' })
+
+test('番茄钟切换主题不重置，暂停和继续按剩余时长计时', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/projects/')
+  await page.getByRole('link', { name: '像素番茄钟' }).click()
+  const timer = page.getByRole('timer')
+  await expect(timer).toHaveText('25:00')
+  await page.getByRole('button', { name: '开始' }).click()
+  await page.clock.fastForward(9000)
+  await expect(timer).toHaveText('24:51')
+  await page.getByRole('button', { name: '切换昼夜主题' }).click()
+  await page.clock.fastForward(1000)
+  await expect(timer).toHaveText('24:50')
+  await page.getByRole('button', { name: '暂停' }).click()
+  await page.clock.fastForward(60_000)
+  await expect(timer).toHaveText('24:50')
+  await page.getByRole('button', { name: '继续' }).click()
+  await page.clock.fastForward(25 * 60_000)
+  await expect(timer).toHaveText('00:00')
+  await page.getByRole('button', { name: '重置' }).click()
+  await expect(timer).toHaveText('25:00')
+})
+
+test('嵌入超时后仍可查看说明、重试、同步主题和独立打开', async ({ page }) => {
+  await page.clock.install()
+  await page.route('**/_projects/previews/interview.html', route =>
+    route.fulfill({ contentType: 'text/html', body: '<p>未就绪</p>' }), { times: 1 })
+  await page.goto('/projects/interview/')
+  const app = page.frameLocator('iframe')
+  await expect(app.locator('p')).toHaveText('未就绪')
+  await page.evaluate(() => window.postMessage({ type: 'cxxcoding:ready' }, location.origin))
+  await page.clock.fastForward(10_001)
+  await expect(page.getByRole('alert')).toHaveText('项目加载失败')
+  await expect(page.getByRole('link', { name: /独立打开/ })).toBeVisible()
+  await page.getByRole('button', { name: '使用说明' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.getByRole('button', { name: '关闭说明' }).click()
+  await page.getByRole('button', { name: '重试' }).click()
+  const answer = app.getByRole('textbox', { name: '回答' })
+  await answer.fill('这条输入只留在原页面')
+  await page.getByRole('button', { name: '切换昼夜主题' }).click()
+  await expect(app.locator('html')).toHaveAttribute('data-theme', 'dark')
+  const opening = page.waitForEvent('popup')
+  await page.getByRole('link', { name: /独立打开/ }).click()
+  const standalone = await opening
+  await expect(standalone).toHaveURL('/_projects/previews/interview.html')
+  await expect(standalone.getByRole('textbox')).toHaveValue('')
+  await expect(answer).toHaveValue('这条输入只留在原页面')
+})

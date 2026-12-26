@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 test('首次跟随系统，手动切换后刷新和跳转保留选择', async ({ page }) => {
@@ -26,5 +27,8 @@ test('失效地址返回 404，可以返回首页', async ({ page }) => {
   await page.getByRole('link', { name: '返回首页' }).click()
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: 'CXXCODING' })).toBeVisible()
-  await expect(page.getByText('像素番茄钟')).toHaveCount(0)
+  const projects = JSON.parse(readFileSync('.data/projects-build/catalog.json', 'utf8'))
+  const featured = page.locator('.poster')
+  if (projects.length) await expect(featured).toHaveAttribute('href', '/projects/' + projects[0].slug + '/')
+  else await expect(featured).toHaveCount(0)
 })
