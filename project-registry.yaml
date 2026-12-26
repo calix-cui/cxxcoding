@@ -1,0 +1,5 @@
+# 组件文件相对于 app/tools/。只登记允许在博客内运行的入口。
+- entry: pixel-timer
+  kind: component
+  layout: tool
+  component: PixelTimer.vue

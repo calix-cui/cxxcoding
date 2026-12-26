@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>面试助手 · 本地演示</title>
+  <script>
+    const embedded = window.parent !== window
+    const root = document.documentElement
+    if (embedded) root.className = 'embedded'
+    root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  </script>
+  <style>
+    :root {
+      --paper: #faf7f1; --ink: #222c2b; --muted: #535f5b; --rule: #c7c9c1;
+      --accent: #345f57; --seal: #a03f30; --wash: #e9ede6;
+      --picture: url('./interviewer-light.png');
+      --cut: polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #0b1920; --ink: #f6f0e3; --muted: #c4d0cb; --rule: #364d54;
+      --accent: #acd3c9; --seal: #f49a7c; --wash: #1c3339;
+      --picture: url('./interviewer-dark.png');
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto; padding: 24px; max-width: 1200px;
+      color: var(--ink); background: var(--paper);
+      font: 19px/1.65 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+    h1, p, ol { margin: 0; }
+    button, textarea { padding: 0; font: inherit; border: 0; background: none; color: inherit; }
+    button { color: var(--accent); min-height: 44px; cursor: pointer; white-space: nowrap; }
+    button:hover { text-decoration: underline; text-underline-offset: .25em; }
+    :focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+    header, .line { display: flex; justify-content: space-between; align-items: center; }
+    header { border-bottom: 1px solid var(--rule); margin-bottom: 24px; padding-bottom: 16px; gap: 12px; }
+    h1 { font-size: 1.7em; }
+    header p, header button { color: var(--muted); font-size: .88em; }
+    main { display: grid; grid-template-columns: 1fr 31%; height: clamp(560px, 73dvh, 720px); }
+    .embedded body { padding: 0; }
+    .embedded header, [hidden], #progress { display: none; }
+    .embedded main { height: 100dvh; min-height: 380px; }
+    aside { grid-column: 2; grid-row: 1; border-left: 1px solid var(--rule); padding-left: 11%; overflow: auto; }
+    .picture { background: var(--picture) center/cover; aspect-ratio: 3/2; }
+    aside .line { margin: 24px 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--muted); }
+    .count { color: var(--muted); font: 15px Menlo, monospace; }
+    ol { list-style: none; padding: 0; }
+    li { display: flex; gap: 18px; align-items: center; position: relative; min-height: 50px; font-size: 17px; color: var(--muted); }
+    li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 70%; height: 60%; border-left: 1px solid var(--rule); }
+    li::before { content: ""; width: 10px; height: 10px; margin-left: 4px; border: 1px solid currentColor; }
+    li.done::before { content: "✓"; line-height: 11px; font-size: 12px; background: var(--accent); color: var(--paper); }
+    li[aria-current] { color: var(--ink); }
+    li[aria-current]::before { background: var(--seal); border-color: var(--seal); box-shadow: inset 0 0 0 2px var(--paper); }
+    small { margin-left: auto; color: var(--seal); }
+    section { grid-area: 1/1; display: flex; flex-direction: column; min-height: 0; min-width: 0; padding-right: 5%; }
+    #chat { flex: 1; overflow: auto; overflow-wrap: anywhere; padding-bottom: 12px; }
+    .who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--accent); font-size: .94em; }
+    .who svg { width: 32px; height: 32px; }
+    .who ~ p { margin-left: 46px; }
+    .answer { text-align: right; margin-block: 28px; }
+    .answer b { display: block; font-size: .9em; font-weight: normal; color: var(--muted); margin-bottom: 6px; }
+    .answer span { display: inline-block; max-width: 86%; padding: 12px 24px; text-align: left; white-space: pre-wrap; clip-path: var(--cut); background: var(--wash); }
+    #prompt { display: flex; gap: 12px; margin-top: 12px; }
+    #prompt::before { content: attr(data-label); align-self: flex-start; flex: none; border: 1px solid; color: var(--seal); font-size: .86em; padding: 0 7px; }
+    #tip { margin-top: 10px; font-size: .9em; color: var(--accent); }
+    form { padding: 14px 18px; background: var(--accent); margin-top: 10px; position: relative; isolation: isolate; clip-path: var(--cut); }
+    form::before { content: ""; position: absolute; inset: 1px; background: var(--paper); clip-path: var(--cut); z-index: -1; }
+    form:focus-within::before { inset: 2px; }
+    textarea { display: block; width: 100%; resize: none; margin-bottom: 8px; }
+    textarea:focus-visible { outline: none; }
+    textarea::placeholder { color: var(--muted); }
+    form .line { font-size: 16px; gap: 5px; }
+    #skip { margin-right: auto; color: var(--muted); }
+    #skip::before { content: ""; margin-inline: 12px 16px; border-left: 1px solid var(--rule); }
+    #submit { clip-path: var(--cut); background: var(--accent); color: var(--paper); padding-inline: 18px; }
+    #submit:focus-visible { outline-color: var(--paper); outline-offset: -5px; }
+    @media (max-width: 800px) {
+      body { padding: 16px; font-size: 16px; }
+      header { margin-bottom: 14px; }
+      main { grid-template-columns: 100%; grid-template-rows: auto 1fr; height: calc(100dvh - 156px); min-height: 480px; }
+      aside { grid-area: 1/1; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--rule); }
+      aside .line, #progress[aria-expanded="false"] + ol { display: none; }
+      .picture { width: 28%; max-width: 105px; float: left; margin-right: 4%; }
+      #progress { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; width: 68%; color: var(--ink); text-align: left; }
+      #progress small { margin-left: 6px; }
+      #progress[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .count { font-size: 13px; }
+      #marks { grid-column: 2/4; display: flex; gap: 4px; }
+      #marks i { flex: 1; height: 4px; background: var(--rule); }
+      #marks .done { background: var(--accent); }
+      #marks .active { background: var(--seal); }
+      ol { clear: both; padding: 6px 0 0; }
+      li { font-size: 15px; min-height: 32px; }
+      section { grid-area: 2/1; padding: 0; }
+      #chat { padding-top: 12px; }
+      .who { gap: 10px; margin-bottom: 6px; }
+      .who svg { width: 24px; height: 24px; }
+      .who ~ p { margin-left: 0; }
+      .answer { margin-block: 10px; }
+      .answer span { padding: 8px 14px; }
+      #prompt { gap: 8px; }
+      #prompt::before { padding: 0 4px; }
+      form { padding: 8px 12px; margin-top: 2px; }
+      form .line { font-size: 14px; }
+      textarea { margin-bottom: 0; }
+      #skip::before { margin-inline: 4px 9px; }
+      #submit { padding-inline: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>面试助手</h1><p>AI Agent 开发岗 · 本地演示，仅使用预设题目。回答不上传，刷新后清空。</p></div>
+    <button id="toggle">切换昼夜</button>
+  </header>
+  <main>
+    <aside aria-label="面试进度">
+      <div class="picture"></div>
+      <div class="line">面试进度<span class="count"></span></div>
+      <button id="progress" aria-expanded="false" aria-controls="steps">
+        <span id="stage"></span><small></small>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5L8 11L14 5" stroke="currentColor" fill="none"/></svg>
+        <span class="count"></span><span id="marks" aria-hidden="true"></span>
+      </button>
+      <ol id="steps"></ol>
+    </aside>
+    <section aria-label="模拟面试">
+      <div id="chat" role="log" tabindex="0" aria-label="对话记录">
+        <div class="who">
+          <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#252a27" d="M1 1H3V3H5V5H7V7H17V5H19V3H21V1H23V18H21V20H18V22H6V20H3V18H1Z"/>
+            <path fill="#f6ecdb" d="M3 13H10V11H14V13H21V18H18V20H6V18H3Z"/>
+            <path fill="none" stroke="#d49338" stroke-width="1.5" d="M3 10H10V16H3ZM14 10H21V16H14ZM10 12H14"/>
+            <path fill="#252a27" d="M6 12H8V15H6ZM16 12H18V15H16ZM11 16H13V18H11Z"/>
+          </svg>面试官
+        </div>
+        <p>你的旅行助手反复查询同一趟车的余票，怎么让它停下来？</p>
+        <div class="answer"><b>我</b><span>我给每轮对话设了上限，最多调用 6 次工具。</span></div>
+        <div class="who">面试官</div>
+        <p>6 次上限能防止无限循环，但前几次调用仍可能在重复查票。</p>
+        <p id="prompt"></p>
+        <p id="tip" hidden></p>
+      </div>
+      <form>
+        <textarea aria-label="回答" rows="2" required placeholder="我会先区分「查询失败」和「确认无票」…"></textarea>
+        <div class="line">
+          <button type="button" id="hint">给点提示</button>
+          <button type="button" id="skip">跳过本题 →</button>
+          <button id="submit">提交回答 →</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    const find = selector => document.querySelector(selector)
+    const chat = find('#chat')
+    const input = find('textarea')
+    const progress = find('#progress')
+    const steps = ['自我介绍', '项目复盘', 'Python 基础', '工具调用', '系统设计']
+    const questions = [
+      ['前两次都返回「无票」，用户也没改需求。你会让助手接下来做什么？', '想想哪些条件变化后才值得再查一次，以及能否向用户提供其他车次。'],
+      ['如果用 Python 给查询结果做缓存，你会选什么数据结构？', '试着用出发地、目的地和日期组成一个不可变的键。'],
+      ['查票工具超时时，怎样避免让用户误以为已经无票？', '把网络超时和业务结果分开考虑。'],
+      ['用户同时发来多条请求，怎样避免不同用户的查票记录混在一起？', '从会话标识和缓存的作用范围入手。'],
+    ]
+    let index = 0
+    find('.answer + .who').prepend(find('.who svg').cloneNode(true))
+    const initial = chat.cloneNode(true)
+
+    function render() {
+      const complete = index === questions.length
+      const step = Math.min(index + 1, steps.length - 1)
+      const state = complete ? '已完成' : index === 0 ? '追问中' : '作答中'
+      find('#stage').textContent = steps[step]
+      find('#progress small').textContent = state
+      find('#marks').replaceChildren(...steps.map((_, i) => {
+        const mark = document.createElement('i')
+        if (complete || i < step) mark.className = 'done'
+        else if (i === step) mark.className = 'active'
+        return mark
+      }))
+      for (const count of document.querySelectorAll('.count')) count.textContent = '0' + (step + 1) + ' / 05'
+      find('#steps').replaceChildren(...steps.map((label, i) => {
+        const item = document.createElement('li')
+        item.textContent = label
+        if (complete || i < step) item.className = 'done'
+        if (i === step) {
+          if (!complete) item.setAttribute('aria-current', 'step')
+          const status = document.createElement('small')
+          status.textContent = state
+          item.append(status)
+        }
+        return item
+      }))
+      for (const control of [input, find('#hint'), find('#skip')]) control.hidden = complete
+      find('#submit').textContent = complete ? '重新练习' : '提交回答 →'
+      input.disabled = complete
+      input.placeholder = index ? '写下你的回答…' : '我会先区分「查询失败」和「确认无票」…'
+      input.value = ''
+      find('#prompt').dataset.label = complete ? '完成' : index ? '提问' : '追问'
+      find('#prompt').textContent = complete ? '本轮练习已结束。可以向上滚动回顾回答。' : questions[index][0]
+      chat.scrollTop = chat.scrollHeight
+    }
+
+    function next(answer) {
+      const entry = find('.answer').cloneNode(true)
+      entry.querySelector('span').textContent = answer
+      const previous = document.createElement('p')
+      previous.textContent = find('#prompt').textContent
+      find('#prompt').before(previous, entry, find('.who').cloneNode(true))
+      find('#tip').hidden = true
+      progress.setAttribute('aria-expanded', 'false')
+      index++
+      render()
+    }
+
+    progress.onclick = () => {
+      progress.setAttribute('aria-expanded', progress.getAttribute('aria-expanded') !== 'true')
+      chat.scrollTop = chat.scrollHeight
+    }
+    find('#hint').onclick = () => {
+      find('#tip').textContent = questions[index][1]
+      find('#tip').hidden = false
+      chat.scrollTop = chat.scrollHeight
+    }
+    find('#skip').onclick = () => next('已跳过本题')
+    find('form').onsubmit = event => {
+      event.preventDefault()
+      if (index === questions.length) {
+        chat.replaceChildren(...initial.cloneNode(true).childNodes)
+        index = 0
+        render()
+      } else if (input.value.trim()) next(input.value.trim())
+      else input.focus()
+    }
+    find('#toggle').onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    }
+    render()
+
+    if (embedded) {
+      window.addEventListener('message', ({ source, origin, data }) => {
+        if (source !== parent || origin !== location.origin) return
+        if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).length !== 2) return
+        if (data.type === 'cxxcoding:theme' && (data.theme === 'light' || data.theme === 'dark')) {
+          root.dataset.theme = data.theme
+        }
+      })
+      parent.postMessage({ type: 'cxxcoding:ready' }, location.origin)
+    }
+  </script>
+</body>
+</html>

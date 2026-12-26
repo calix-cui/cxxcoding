@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { projects } from '~/utils/projects'
+
 const latest = articles.slice(0, 3)
+const featured = projects[0]
 </script>
 
 <template>
@@ -39,26 +42,22 @@ const latest = articles.slice(0, 3)
         </NuxtLink>
         <p v-if="!latest.length" class="empty">暂未发布文章。</p>
       </section>
-      <DevOnly>
-        <section>
-          <header>
-            <h2>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 6H6L8 3H15L18 6H22V21H2Z M2 10H22 M12 9V14" />
-              </svg>
-              独立项目
-            </h2>
-            <NuxtLink to="/projects/">全部项目 <span aria-hidden="true">→</span></NuxtLink>
-          </header>
-          <NuxtLink to="/projects/" class="poster">
-            <div class="clock">
-              <img src="~/assets/tomato.svg" alt="" width="75" height="75">
-              <PixelText text="25:00" />
-            </div>
-            <strong>像素番茄钟 <span aria-hidden="true">→</span></strong>
-          </NuxtLink>
-        </section>
-      </DevOnly>
+      <section v-if="featured">
+        <header>
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 6H6L8 3H15L18 6H22V21H2Z M2 10H22 M12 9V14" />
+            </svg>
+            独立项目
+          </h2>
+          <NuxtLink to="/projects/">全部项目 <span aria-hidden="true">→</span></NuxtLink>
+        </header>
+        <NuxtLink :to="'/projects/' + featured.slug + '/'" class="poster">
+          <ProjectPreview :project="featured" compact class="preview" />
+          <strong>{{ featured.title }} <span aria-hidden="true">→</span></strong>
+          <small v-if="featured.draft">草稿</small>
+        </NuxtLink>
+      </section>
     </div>
   </div>
 </template>
@@ -87,7 +86,7 @@ h1 svg { display: block; width: min(28.13vw, 405px); }
 }
 .shelves { margin-block: 20px 38px; }
 .shelves:has(section + section) { display: grid; grid-template-columns: 698fr 390fr; gap: 5.55%; }
-header, h2, header a, .post, .clock { display: flex; align-items: center; }
+header, h2, header a, .post { display: flex; align-items: center; }
 header {
   height: 63px;
   border-bottom: var(--ui-control-line);
@@ -114,7 +113,9 @@ small .draft { color: var(--ui-focus); margin-right: 0; }
   flex-direction: column;
   justify-content: center;
   gap: 34px;
-  height: 254px;
+  min-height: 254px;
+  padding: 30px 14px 20px;
+  overflow-wrap: anywhere;
   text-align: center;
   margin-top: 30px;
   background: var(--ui-control-border);
@@ -133,15 +134,14 @@ small .draft { color: var(--ui-focus); margin-right: 0; }
 .poster::before { content: ""; position: absolute; inset: 1px; background: var(--ui-canvas); z-index: -1; }
 .poster:focus-visible { background: var(--ui-focus); }
 .poster:focus-visible::before { inset: 3px; }
-.clock { justify-content: center; gap: 17px; }
-.clock svg { width: 143px; }
+.poster .preview { height: 90px; }
+.poster small { position: absolute; right: 12px; top: 10px; margin: 0; color: var(--ui-focus); font-size: 13px; }
 .poster strong { letter-spacing: .05em; }
 .empty { padding-block: 40px; color: var(--ui-text-muted); }
 @media (max-width: 1023px) {
   .shelves:has(section + section) { grid-template-columns: 1fr; gap: 16px; }
-  .poster { height: 180px; margin-top: 20px; gap: 10px; }
-  .clock img { width: 54px; height: 54px; }
-  .clock svg { width: 121px; }
+  .poster { min-height: 180px; margin-top: 20px; gap: 10px; }
+  .poster .preview { height: 55px; }
 }
 @media (max-width: 767px) {
   .hero { margin-top: 0; height: calc(70px + 38.72vw); }
@@ -159,7 +159,7 @@ small .draft { color: var(--ui-focus); margin-right: 0; }
   strong { font-size: 17px; }
   small { font-size: 12px; margin-top: 6px; }
   small span { margin: 0 1em; }
-  .poster { height: 150px; margin-top: 20px; gap: 16px; }
+  .poster { min-height: 150px; gap: 16px; }
   .poster strong { font-size: 19px; }
 }
 </style>
