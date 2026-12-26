@@ -22,7 +22,7 @@
 1. 在 [content/articles/](content/articles/) 新建 Markdown 文件，可参考 [ai-agent.md](content/articles/ai-agent.md)。先填 `status: draft`、`slug`、`title` 和 `date`，用 `npm run dev` 预览。图片路径相对于当前文件，摘要默认取首个正文段落。
 2. 准备公开时改成 `status: published`，执行 `npm run build` 和 `npm run preview` 检查正式版本。修改标题保留原 `slug` 与首次发布日期，撤回时把状态改回 `draft` 并重新构建。
 
-详见[文章字段约定](docs/接口设计.md#1-作者提交给构建系统的内容)。三篇样例均为草稿，正式版本暂时没有文章。自动部署安排在第四阶段。
+详见[文章字段约定](docs/接口设计.md#1-作者提交给构建系统的内容)。三篇样例均为草稿，正式版本暂时没有文章。仓库公开，草稿也能从 Git 历史读取，请勿提交私密内容。
 
 ## 接入项目
 
@@ -30,5 +30,9 @@
 2. 在 [content/projects/](content/projects/) 添加 Markdown，填写与登记项一致的 `entry`、`layout`，并撰写使用说明。参考[番茄钟](content/projects/pomodoro.md)。预览和发布步骤与文章相同。
 
 `npm run dev` 启动后，可在 `/projects/pomodoro/` 和 `/projects/interview/` 预览两个草稿。面试助手仅用本地预设题演示嵌入，未连接模型。正式接入时替换 `interview-demo`，指向已登记的独立应用。
+
+## 发布
+
+[GitHub Actions](.github/workflows/site.yml) 在推送和拉取请求时检查站点。完成[首次接入](deploy/README.md)并启用部署后，推送到 `main` 自动发布。新增 Vue 工具时，在[入口检查](scripts/check-entries.mjs)中补充对应操作。发布记录、故障处理和手动回退见[部署说明](deploy/README.md)。
 
 [原始开发参考 · AI Coding Prompts](Prompts/README.md)
