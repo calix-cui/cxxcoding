@@ -1,11 +1,7 @@
-export interface ArticleSummary {
-  slug: string
-  title: string
-  date: string
-  summary: string
+import type { ContentSummary } from './content'
+
+export interface ArticleSummary extends ContentSummary {
   tags: string[]
-  cover?: string
-  draft: boolean
 }
 
 export interface Article extends ArticleSummary {
