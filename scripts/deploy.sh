@@ -23,10 +23,6 @@ remote() {
 
 # 每次上传都新建目录，网络中断或任务过期不会影响 current。
 remote "upload $version" < site.tar.gz
-head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-[[ $head =~ ^[0-9a-f]{40}$ ]]
-if [[ $head != "$GITHUB_SHA" ]]; then
-  echo "跳过过期版本 ${version}，main 已更新到 $head"
-  exit 0
-fi
+deploy=$(bash scripts/should-deploy.sh)
+[[ $deploy == true ]] || exit 0
 remote "activate $version $previous" < /dev/null
