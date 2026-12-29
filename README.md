@@ -33,7 +33,7 @@
 
 ## 发布与维护
 
-推送到 `main` 后，[GitHub Actions](.github/workflows/site.yml) 检查、构建并发布到 [www.cxxcoding.cn](https://www.cxxcoding.cn/)。其他分支和拉取请求只做检查。新增 Vue 工具时，在[入口检查](scripts/check-entries.mjs)中补充对应操作。
+[GitHub Actions](.github/workflows/site.yml) 对推送和拉取请求执行检查与构建。推送到 `main` 时，**只改[维护文档](deploy/README.md#日常发布)会跳过部署**。文章、项目和网站代码更新仍自动发布到 [www.cxxcoding.cn](https://www.cxxcoding.cn/)。新增 Vue 工具时，在[入口检查](scripts/check-entries.mjs)中补充对应操作。
 
 - [服务器部署与回退](deploy/README.md) · [当前线上版本](https://www.cxxcoding.cn/release.json) · [发布记录](https://github.com/calix-cui/cxxcoding/actions/workflows/site.yml)
 - [宝塔面板证书与自动同步](deploy/证书维护.md) · [上线与验收记录](tasks/todo.md#自动部署)

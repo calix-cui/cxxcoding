@@ -4,13 +4,18 @@
 
 ## 日常发布
 
-推送到 `main` 后，[工作流](../.github/workflows/site.yml)先检查内容、运行测试并构建静态站。通过后复用同一压缩包，核对摘要，只探测新增、重新公开或变更的项目入口。部署串行执行，上传后再次核对 `main` 最新提交。过期任务跳过切换。
+推送到 `main` 后，[工作流](../.github/workflows/site.yml)照常检查、测试并构建静态站。[发布判断](../scripts/should-deploy.sh)比较整次推送前后的文件。
+
+- **只改维护文档**时，跳过打包、上传和部署。范围包括仓库根目录的 Markdown，`docs/` 下的 Markdown 和 PDF，以及 `deploy/`、`tasks/`、`Principles/`、`Prompts/`、`Rules/`、`DesignAssets/` 下的 Markdown。
+- **其他改动**照常发布，包括 `content/articles/`、`content/projects/` 的新增、修改和撤回，项目登记表、工具代码、`docs/UI设计/素材/` 下的插画和 `DesignAssets/ui.css`。文档和站点一起改也会发布。
+
+部署串行执行，核对构建包摘要，只探测新增、重新公开或变更的项目入口。打包前和上传后均复查 `main`。如果后续推送只改了文档，正在发布的文章或项目仍会上线。若站点内容已变化，旧任务跳过切换。
 
 [主机接收程序](../scripts/release.py)核对当前版本与发布前读取的清单，在锁内原子替换 `current` 软链接。随后检查 HTTP 跳转、HTTPS 清单、首页、每个非空栏目的一条详情和自定义 404。检查失败自动切回原目录，成功才写入 `releases.log`。
 
 ### 如何确认上线
 
-在服务器上运行以下只读命令。把清单的 `sha` 与 Actions 提交对照，再核对当前目录和成功记录。目录名为 `完整提交SHA-运行ID-尝试次数`，重跑同一提交也能区分。发布日志使用 UTC 时间。
+在服务器上运行以下只读命令。把清单的 `sha` 与最近一次实际切换成功的提交对照，再核对当前目录和成功记录。只改文档后，线上版本可以落后于 `main`。目录名为 `完整提交SHA-运行ID-尝试次数`，重跑同一提交也能区分。发布日志使用 UTC 时间。
 
 ```sh
 curl -fsS --max-time 15 -w '\n' https://www.cxxcoding.cn/release.json
@@ -42,7 +47,7 @@ tail -n 5 /srv/cxxcoding/releases.log
 
 1. 先关闭部署开关，等在途发布结束。备份站点配置和公开页面。首发前的配置在 `/var/backups/cxxcoding/before-live-*/original.conf`。确认[域名证书与续签](证书维护.md)可用。
 2. 在新主机安装接收程序并配置受限密钥。迁移已有发布目录时保留当前版本、成功记录和回退版本。全新接入才创建 `releases/bootstrap/`，放入原站的 `index.html`、`404.html` 和内容为 `{"sha":"bootstrap","paths":[],"entries":{}}` 的 `release.json`，再在发布目录执行 `ln -s releases/bootstrap current`。
-3. 按上节接入 Nginx，分别从主机和外网复查。清单必须在首次自动发布前可读。更新 GitHub 环境后再开启开关，由下一次推送触发发布。
+3. 按上节接入 Nginx，分别从主机和外网复查。清单必须在首次自动发布前可读。更新 GitHub 环境后再开启开关，由下一次站点变更触发发布。
 
 管理员将 [release.py](../scripts/release.py) 安装到 `/usr/local/lib/cxxcoding/release.py`。程序、部署账号主目录和 `.ssh/authorized_keys` 由管理员持有。专用公钥使用以下形式，仅允许 [部署脚本](../scripts/deploy.sh)请求上传和切换版本。
 
