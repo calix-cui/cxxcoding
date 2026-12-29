@@ -31,8 +31,11 @@
 
 `npm run dev` 启动后，可在 `/projects/pomodoro/` 和 `/projects/interview/` 预览两个草稿。面试助手仅用本地预设题演示嵌入，未连接模型。正式接入时替换 `interview-demo`，指向已登记的独立应用。
 
-## 发布
+## 发布与维护
 
-[GitHub Actions](.github/workflows/site.yml) 在推送和拉取请求时检查站点。完成[首次接入](deploy/README.md)并启用部署后，推送到 `main` 自动发布。新增 Vue 工具时，在[入口检查](scripts/check-entries.mjs)中补充对应操作。发布记录、故障处理和手动回退见[部署说明](deploy/README.md)。
+推送到 `main` 后，[GitHub Actions](.github/workflows/site.yml) 检查、构建并发布到 [www.cxxcoding.cn](https://www.cxxcoding.cn/)。其他分支和拉取请求只做检查。新增 Vue 工具时，在[入口检查](scripts/check-entries.mjs)中补充对应操作。
+
+- [服务器部署与回退](deploy/README.md) · [当前线上版本](https://www.cxxcoding.cn/release.json) · [发布记录](https://github.com/calix-cui/cxxcoding/actions/workflows/site.yml)
+- [宝塔面板证书与自动同步](deploy/证书维护.md) · [上线与验收记录](tasks/todo.md#自动部署)
 
 [原始开发参考 · AI Coding Prompts](Prompts/README.md)
